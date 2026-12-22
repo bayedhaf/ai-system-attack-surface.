@@ -3,7 +3,7 @@
 **Status:** Fictional system for AI Security Engineer training (Module 0 lab)
 **Version:** 0.1
 **Owner:** People Technology team (product owner: HR Operations; platform owner: IT Engineering)
-**Last reviewed:** [date]
+**Last reviewed:** Dec/2026
 
 ---
 
@@ -122,4 +122,4 @@ These are deliberate and are part of what you are expected to find:
 
 | Version | Date | Author | Change |
 |---|---|---|---|
-| 0.1 | [date] | [your name] | Initial description |
+| 0.1 | Dec/2026 | Bayisa Balcha | Initial description |

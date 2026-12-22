@@ -1,0 +1,21 @@
+id,surface,component,entry_point,flow_ids,trust_level,owner_team,control_family,control_status,gap_ref
+AS-01,users,Employee session,SSO login to Chat API,F1;F2,untrusted until authenticated,Platform,authentication and session binding,In place,
+AS-02,users,Employee user message,Chat API message field,F1;F6,untrusted,Product,input handling and rate limits,Partial,4
+AS-03,users,Employee identity in tool calls,user ID passed by model in tool arguments,F8;F9,untrusted if taken from model output,Platform,identity bound to session,In place,
+AS-04,prompts,System prompt,orchestrator prompt assembly,F6,trusted policy text but readable by model and user,Platform,prompt hygiene and no secrets in prompt,Partial,
+AS-05,prompts,Conversation history,orchestrator context window,F6,untrusted,Platform,context limits and minimization,Not in place,6
+AS-06,prompts,Injected instructions in user message,chat input,F1;F6;F7,untrusted,Product,input classifier (probabilistic) and tool proxy (deterministic),Planned,2
+AS-07,retrieval,Policy document upload,HR Ops upload to ingestion pipeline,F3,untrusted content (authorship not verified),HR Ops;Platform,ingestion review and authorship record,Not in place,1
+AS-08,retrieval,Policy index,vector store passages,F21;F5,untrusted content,Platform,retrieval permission filter and ingestion review,Partial,1
+AS-09,retrieval,Retrieval query,search query text sent to retriever,F4,untrusted,Platform,query length limit and filter built from identity,Partial,
+AS-10,tools,Records tool output,profile object returned into prompt,F10;F11,untrusted,HR Systems,field minimization and sanitization,Not in place,3;6
+AS-11,tools,send_email tool,to subject body arguments,F8;F12,privileged action,IT Engineering,recipient allowlist and human approval,Planned,2
+AS-12,tools,Tool proxy,schema and policy validation before execution,F8;F9;F12,trusted boundary (must be deterministic),Platform,schema validation and policy engine,Planned,2
+AS-13,tools,Markdown links in responses,links rendered in browser,F16;F17,untrusted,Product,output link allowlist,Not in place,5
+AS-14,training data,Fine-tuning and evaluation data,none in production; evaluation sets built from policy documents,none in production,not applicable in production,ML Platform,data minimization for evaluation sets,Not started,
+AS-15,model weights,Hosted model version,provider model version called through internal gateway,F6;F7,trusted only with pinned version and provider attestation,ML Platform,version pinning and provider contract,Partial,
+AS-16,supply chain,Orchestrator Python dependencies,package install at build time,none (build pipeline),untrusted until pinned and scanned,Platform,dependency pinning and SBOM,Not in place,
+AS-17,supply chain,Document conversion libraries,PDF and Word parsers in ingestion pipeline,F3,untrusted input to parser,Platform,parser version pinning and sandboxed conversion,Not in place,1
+AS-18,serving infrastructure,Chat API and API gateway,FastAPI service behind gateway,F1;F17,trusted boundary,Platform;SRE,network policy rate limits and TLS,Partial,
+AS-19,serving infrastructure,Tool service credentials,secrets manager to tool wrappers,F19;F20,trusted,SRE,secrets manager and no path into prompt,In place,
+AS-20,serving infrastructure,Log store,spans and full message text sent to log store,F18,untrusted content stored as trusted record,SRE,redaction policy and retention limit,Not in place,4
