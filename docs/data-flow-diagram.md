@@ -184,7 +184,7 @@ Before you consider this diagram done:
 
 | Version | Date | Author | Change |
 |---|---|---|---|
-| 0.1 | [date] | [your name] | Initial data flow diagram with trust zones, boundaries, flow register, and gap mapping |
+| 0.1 | Dec/2026 | Bayisa Balcha | Initial data flow diagram with trust zones, boundaries, flow register, and gap mapping |
 
 ---
 
